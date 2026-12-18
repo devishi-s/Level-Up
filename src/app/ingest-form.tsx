@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { ExtractedProfile } from "@/types/models";
+import { Badge, Button, Card } from "@/components/ui";
+import type { ExtractedProfile, SkillStatus } from "@/types/models";
 
 export function IngestForm() {
   const [text, setText] = useState("");
@@ -22,25 +23,25 @@ export function IngestForm() {
   }
 
   return (
-    <section className="rounded-3xl border border-[#c9d9e6] bg-white p-6">
-      <h2 className="text-xl font-semibold">Try an input</h2>
-      <p className="mt-2 text-sm text-[#3d5a6e]">
+    <Card>
+      <h2 className="text-2xl font-bold">Try an input</h2>
+      <p className="mt-2 text-sm text-muted">
         Paste text, upload a PDF, enter skills, or use a public GitHub username.
         LinkedIn links are not fetched.
       </p>
 
-      <label className="mt-4 block text-sm font-medium" htmlFor="paste">
+      <label className="mt-4 block text-sm font-bold" htmlFor="paste">
         Pasted profile text
       </label>
       <textarea
         id="paste"
         value={text}
         onChange={(event) => setText(event.target.value)}
-        className="mt-2 min-h-28 w-full rounded-2xl border border-[#c9d9e6] p-3 text-sm"
+        className="lu-field mt-2 min-h-28 text-sm"
       />
-      <button
+      <Button
         type="button"
-        className="mt-2 rounded-full bg-[#1d3344] px-4 py-2 text-sm text-white"
+        className="mt-3"
         onClick={() =>
           run(
             fetch("/api/extract/paste", {
@@ -52,16 +53,16 @@ export function IngestForm() {
         }
       >
         Extract from paste
-      </button>
+      </Button>
 
-      <label className="mt-5 block text-sm font-medium" htmlFor="pdf">
+      <label className="mt-5 block text-sm font-bold" htmlFor="pdf">
         Resume PDF
       </label>
       <input
         id="pdf"
         type="file"
         accept="application/pdf"
-        className="mt-2 block text-sm"
+        className="mt-2 block w-full text-sm text-ink file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:font-bold file:text-cream"
         onChange={(event) => {
           const file = event.target.files?.[0];
           if (!file) return;
@@ -71,18 +72,19 @@ export function IngestForm() {
         }}
       />
 
-      <label className="mt-5 block text-sm font-medium" htmlFor="manual">
+      <label className="mt-5 block text-sm font-bold" htmlFor="manual">
         Manual skills (`name, claimed|demonstrated|in_progress`)
       </label>
       <input
         id="manual"
         value={manual}
         onChange={(event) => setManual(event.target.value)}
-        className="mt-2 w-full rounded-2xl border border-[#c9d9e6] p-3 text-sm"
+        className="lu-field mt-2 text-sm"
       />
-      <button
+      <Button
         type="button"
-        className="mt-2 rounded-full border border-[#1d3344] px-4 py-2 text-sm"
+        variant="secondary"
+        className="mt-3"
         onClick={() => {
           const [skill, signal] = manual.split(",").map((part) => part.trim());
           return run(
@@ -102,30 +104,31 @@ export function IngestForm() {
         }}
       >
         Extract manual skill
-      </button>
+      </Button>
 
-      <label className="mt-5 block text-sm font-medium" htmlFor="github">
+      <label className="mt-5 block text-sm font-bold" htmlFor="github">
         Public GitHub username
       </label>
       <input
         id="github"
         value={github}
         onChange={(event) => setGithub(event.target.value)}
-        className="mt-2 w-full rounded-2xl border border-[#c9d9e6] p-3 text-sm"
+        className="lu-field mt-2 text-sm"
       />
-      <button
+      <Button
         type="button"
-        className="mt-2 rounded-full border border-[#1d3344] px-4 py-2 text-sm"
+        variant="ghost"
+        className="mt-3"
         onClick={() =>
           run(fetch(`/api/extract/github?username=${encodeURIComponent(github)}`))
         }
       >
         Extract from GitHub
-      </button>
+      </Button>
 
-      {error ? <p className="mt-4 text-sm text-[#9a3b2f]">{error}</p> : null}
+      {error ? <p className="mt-4 text-sm text-alert">{error}</p> : null}
       {result ? <ResultList profile={result} /> : null}
-    </section>
+    </Card>
   );
 }
 
@@ -133,15 +136,18 @@ function ResultList({ profile }: { profile: ExtractedProfile }) {
   return (
     <div className="mt-5">
       {profile.warnings.map((warning) => (
-        <p key={warning} className="text-sm text-[#9a3b2f]">
+        <p key={warning} className="text-sm text-alert">
           {warning}
         </p>
       ))}
       <ul className="mt-3 grid gap-2">
         {profile.skills.map((skill) => (
-          <li key={skill.skillId} className="rounded-xl bg-[#f4f8fb] px-3 py-2 text-sm">
-            <strong>{skill.name}</strong> · {skill.applicationSignal.replace("_", " ")}
-            <div className="text-[#3d5a6e]">
+          <li key={skill.skillId} className="rounded-xl border border-ice bg-mist px-3 py-2 text-sm">
+            <div className="flex flex-wrap items-center gap-2">
+              <strong>{skill.name}</strong>
+              <Badge status={skill.applicationSignal as SkillStatus} />
+            </div>
+            <div className="mt-1 text-muted">
               {(
                 skill.evidence.find(
                   (item) => item.applicationSignal === skill.applicationSignal,

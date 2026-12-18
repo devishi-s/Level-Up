@@ -91,6 +91,7 @@ export interface ExtractedSkill {
   name: string;
   applicationSignal: ApplicationSignal;
   evidence: SkillEvidence[];
+  confirmedByStudent?: boolean;
 }
 
 export interface ExtractedProfile {
@@ -100,6 +101,18 @@ export interface ExtractedProfile {
   warnings: string[];
 }
 
+export type CorrectionKind =
+  | "confirm_known"
+  | "mark_in_progress"
+  | "remove_extraction";
+
+export interface SkillCorrection {
+  skillId: string;
+  kind: CorrectionKind;
+  note: string;
+  createdAt: string;
+}
+
 export interface StudentProfile {
   id: string;
   sources: SourceType[];
@@ -107,6 +120,8 @@ export interface StudentProfile {
   experience: string[];
   preferences: string[];
   availableWeeklyHours: number;
+  extracted: ExtractedProfile;
+  corrections: SkillCorrection[];
 }
 
 export interface TargetProfile {

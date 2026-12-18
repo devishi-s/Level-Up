@@ -1,19 +1,120 @@
 @import "tailwindcss";
+@config "../../tailwind.config.ts";
 
 :root {
-  --background: #eef4f8;
-  --foreground: #1d3344;
+  --sky: #c7d3db;
+  --frost: #dce5ea;
+  --ice: #9eb0bb;
+  --mist: #eef3f6;
+  --cream: #fcf7df;
+  --taupe: #a79a8a;
+  --muted: #6f655c;
+  --ink: #3e3630;
+  --alert: #5c433c;
+  --wine: #75151d;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sky: var(--sky);
+  --color-frost: var(--frost);
+  --color-ice: var(--ice);
+  --color-mist: var(--mist);
+  --color-cream: var(--cream);
+  --color-taupe: var(--taupe);
+  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+  --color-alert: var(--alert);
+  --color-wine: var(--wine);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --shadow-glow: 0 0 0 3px rgb(255 255 255 / 0.95), 0 0 16px rgb(255 255 255 / 1),
+    0 0 28px rgb(111 101 92 / 0.28);
+}
+
+html {
+  color-scheme: light;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--sky);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), sans-serif;
+}
+
+input,
+textarea,
+select {
+  color-scheme: light;
+  background: var(--mist);
+  color: var(--ink);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+.lu-field {
+  width: 100%;
+  border: 1px solid var(--ice);
+  border-radius: 0.9rem;
+  background: var(--mist);
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+}
+
+.shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+.lu-snowflake {
+  position: absolute;
+  top: -10%;
+  color: #ffffff;
+  opacity: 0.95;
+  text-shadow: 0 0 6px rgb(158 176 187 / 0.95), 0 1px 2px rgb(62 54 48 / 0.25);
+  animation: lu-fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes lu-fall {
+  to {
+    transform: translateY(120vh) rotate(180deg);
+  }
+}
+
+.lu-card-wine,
+.lu-card-wine .text-ink,
+.lu-card-wine h2,
+.lu-card-wine h3,
+.lu-card-wine p,
+.lu-card-wine li {
+  color: var(--cream);
+}
+
+.lu-card-wine .text-muted {
+  color: rgb(252 247 223 / 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lu-snowflake {
+    animation: none !important;
+    display: none;
+  }
+
+  .lu-panel-slide {
+    transition: none !important;
+  }
 }

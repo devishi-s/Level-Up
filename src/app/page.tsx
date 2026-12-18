@@ -1,82 +1,49 @@
-import { ingestPastedText } from "@/lib/ingest/paste";
-import {
-  studentSampleText,
-  targetAiEngineerSampleText,
-} from "@/fixtures/sampleProfiles";
-import { IngestForm } from "@/app/ingest-form";
-import type { ExtractedProfile } from "@/types/models";
+import { ButtonLink, Card, SectionHeader } from "@/components/ui";
 
 export default function Home() {
-  const student = ingestPastedText(studentSampleText, {
-    sourceReference: "fixture:student",
-  });
-  const target = ingestPastedText(targetAiEngineerSampleText, {
-    sourceReference: "fixture:target-ai-engineer",
-  });
-
   return (
-    <div className="min-h-full bg-[#eef4f8] text-[#1d3344]">
-      <main className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-10">
-        <header className="rounded-3xl border border-[#c9d9e6] bg-white/80 p-6 shadow-sm">
-          <p className="text-sm tracking-wide text-[#4d7390]">
-            Level-Up · Stage 2 ingestion
+    <main className="flex w-full flex-col gap-6">
+      <SectionHeader
+        kicker="Winter Hacks"
+        title="Inspired by someone's journey? Level up your winter break."
+        body="Choose a profile that inspires you. We'll show you where you stand today and turn your break into a plan you can actually finish."
+      />
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <ButtonLink href="/start" className="text-lg">
+          Start my winter map
+        </ButtonLink>
+        <ButtonLink href="/review" variant="secondary">
+          Peek at sample skills
+        </ButtonLink>
+        <ButtonLink href="/compare" variant="ghost">
+          See the sample comparison
+        </ButtonLink>
+        <ButtonLink href="/graph" variant="secondary">
+          See the skill graph
+        </ButtonLink>
+      </div>
+
+      <div className="grid items-stretch gap-4 md:grid-cols-3">
+        <Card tone="wine" className="h-full">
+          <h2 className="text-2xl font-bold">You first</h2>
+          <p className="mt-2">
+            Your starting point is not a disadvantage. It's where the roadmap begins.
           </p>
-          <h1 className="mt-2 text-3xl font-semibold">
-            Profiles become skills with evidence
-          </h1>
-          <p className="mt-3 max-w-2xl text-[#3d5a6e]">
-            Rule-based extraction reads pasted text, PDFs, manual entry, and
-            public GitHub data. Each skill keeps its source, excerpt, and whether
-            it was demonstrated, claimed, or in progress.
+        </Card>
+        <Card tone="wine" className="h-full">
+          <h2 className="text-2xl font-bold">A direction</h2>
+          <p className="mt-2">
+            A profile shows what someone achieved. We help you find a next step.
           </p>
-        </header>
-
-        <div className="grid gap-6 lg:grid-cols-2">
-          <ProfileCard title="Sample student" profile={student} />
-          <ProfileCard title="Sample AI-engineer target" profile={target} />
-        </div>
-
-        <IngestForm />
-      </main>
-    </div>
-  );
-}
-
-function bestEvidence(skill: ExtractedProfile["skills"][number]) {
-  return (
-    skill.evidence.find(
-      (item) => item.applicationSignal === skill.applicationSignal,
-    ) ?? skill.evidence[0]
-  );
-}
-
-function ProfileCard({
-  title,
-  profile,
-}: {
-  title: string;
-  profile: ExtractedProfile;
-}) {
-  return (
-    <section className="rounded-3xl border border-[#c9d9e6] bg-white p-6">
-      <h2 className="text-xl font-semibold">{title}</h2>
-      <p className="mt-1 text-sm text-[#4d7390]">
-        {profile.skills.length} skills extracted
-      </p>
-      <ul className="mt-4 grid gap-2">
-        {profile.skills.map((skill) => (
-          <li key={skill.skillId} className="rounded-xl bg-[#f4f8fb] px-3 py-2 text-sm">
-            <div className="font-medium">
-              {skill.name} · {skill.applicationSignal.replace("_", " ")}
-            </div>
-            <div className="text-[#3d5a6e]">{bestEvidence(skill)?.excerpt}</div>
-            <div className="text-xs text-[#4d7390]">
-              {bestEvidence(skill)?.sourceReference} · confidence{" "}
-              {bestEvidence(skill)?.confidence}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
+        </Card>
+        <Card tone="wine" className="h-full">
+          <h2 className="text-2xl font-bold">One level a week</h2>
+          <p className="mt-2">
+            The plan fits your break hours. Leftovers wait calmly in After the break.
+          </p>
+        </Card>
+      </div>
+    </main>
   );
 }
