@@ -1,0 +1,63 @@
+[
+  {
+    "id": "ai-ml-engineer",
+    "name": "AI/ML Engineer",
+    "summary": "Builds models from data, checks whether they work, and ships a small demo.",
+    "skills": [
+      { "skillId": "python-basics", "relevance": "foundational" },
+      { "skillId": "command-line", "relevance": "foundational" },
+      { "skillId": "git-github", "relevance": "foundational" },
+      { "skillId": "statistics-basics", "relevance": "foundational" },
+      { "skillId": "numpy", "relevance": "commonly_useful" },
+      { "skillId": "pandas", "relevance": "commonly_useful" },
+      { "skillId": "jupyter", "relevance": "commonly_useful" },
+      { "skillId": "data-analysis", "relevance": "commonly_useful" },
+      { "skillId": "data-visualization", "relevance": "commonly_useful" },
+      { "skillId": "sql-basics", "relevance": "commonly_useful" },
+      { "skillId": "machine-learning-basics", "relevance": "commonly_useful" },
+      { "skillId": "scikit-learn", "relevance": "commonly_useful" },
+      { "skillId": "model-evaluation", "relevance": "commonly_useful" },
+      { "skillId": "feature-engineering", "relevance": "specialised" },
+      { "skillId": "deep-learning", "relevance": "specialised" },
+      { "skillId": "pytorch", "relevance": "specialised" },
+      { "skillId": "model-deployment", "relevance": "specialised" }
+    ]
+  },
+  {
+    "id": "frontend-developer",
+    "name": "Frontend Developer",
+    "summary": "Builds accessible web interfaces and connects them to APIs.",
+    "skills": [
+      { "skillId": "html", "relevance": "foundational" },
+      { "skillId": "css", "relevance": "foundational" },
+      { "skillId": "javascript", "relevance": "foundational" },
+      { "skillId": "git-github", "relevance": "foundational" },
+      { "skillId": "command-line", "relevance": "foundational" },
+      { "skillId": "web-accessibility", "relevance": "commonly_useful" },
+      { "skillId": "react", "relevance": "commonly_useful" },
+      { "skillId": "rest-apis", "relevance": "commonly_useful" },
+      { "skillId": "typescript", "relevance": "commonly_useful" },
+      { "skillId": "nextjs", "relevance": "specialised" },
+      { "skillId": "frontend-testing", "relevance": "specialised" }
+    ]
+  },
+  {
+    "id": "cloud-engineer",
+    "name": "Cloud Engineer",
+    "summary": "Runs small services on AWS with safe access, storage, and monitoring.",
+    "skills": [
+      { "skillId": "command-line", "relevance": "foundational" },
+      { "skillId": "linux-basics", "relevance": "foundational" },
+      { "skillId": "git-github", "relevance": "foundational" },
+      { "skillId": "networking-basics", "relevance": "foundational" },
+      { "skillId": "aws-cloud-concepts", "relevance": "commonly_useful" },
+      { "skillId": "iam-basics", "relevance": "commonly_useful" },
+      { "skillId": "amazon-s3", "relevance": "commonly_useful" },
+      { "skillId": "python-basics", "relevance": "commonly_useful" },
+      { "skillId": "aws-lambda", "relevance": "specialised" },
+      { "skillId": "api-gateway", "relevance": "specialised" },
+      { "skillId": "amazon-dynamodb", "relevance": "specialised" },
+      { "skillId": "cloud-monitoring", "relevance": "specialised" }
+    ]
+  }
+]

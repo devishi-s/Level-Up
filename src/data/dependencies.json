@@ -1,0 +1,374 @@
+[
+  {
+    "prerequisiteSkillId": "python-basics",
+    "dependentSkillId": "jupyter",
+    "relationshipType": "required",
+    "rationale": "Notebooks are most useful after basic Python syntax.",
+    "confidence": 0.86,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "python-basics",
+    "dependentSkillId": "numpy",
+    "relationshipType": "required",
+    "rationale": "NumPy builds on Python functions, lists, and modules.",
+    "confidence": 0.95,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "numpy",
+    "dependentSkillId": "pandas",
+    "relationshipType": "required",
+    "rationale": "Pandas tables sit on NumPy arrays and similar indexing ideas.",
+    "confidence": 0.9,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "python-basics",
+    "dependentSkillId": "pandas",
+    "relationshipType": "required",
+    "rationale": "Pandas is a Python library and needs Python basics first.",
+    "confidence": 0.94,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "pandas",
+    "dependentSkillId": "data-visualization",
+    "relationshipType": "required",
+    "rationale": "Plots are usually drawn from cleaned tabular data.",
+    "confidence": 0.84,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "pandas",
+    "dependentSkillId": "data-analysis",
+    "relationshipType": "required",
+    "rationale": "Analysis needs a way to load, filter, and summarise tables.",
+    "confidence": 0.93,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "data-visualization",
+    "dependentSkillId": "data-analysis",
+    "relationshipType": "optional",
+    "rationale": "Charts help inspect a dataset, but a first analysis can start from tables.",
+    "confidence": 0.7,
+    "optional": true
+  },
+  {
+    "prerequisiteSkillId": "statistics-basics",
+    "dependentSkillId": "data-analysis",
+    "relationshipType": "required",
+    "rationale": "Summaries and comparisons rely on basic statistics.",
+    "confidence": 0.88,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "python-basics",
+    "dependentSkillId": "machine-learning-basics",
+    "relationshipType": "required",
+    "rationale": "A first ML workflow is usually written in Python.",
+    "confidence": 0.9,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "data-analysis",
+    "dependentSkillId": "machine-learning-basics",
+    "relationshipType": "required",
+    "rationale": "Models need prepared data and a clear question.",
+    "confidence": 0.92,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "statistics-basics",
+    "dependentSkillId": "machine-learning-basics",
+    "relationshipType": "required",
+    "rationale": "Train/test thinking and error rates rest on basic statistics.",
+    "confidence": 0.87,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "machine-learning-basics",
+    "dependentSkillId": "feature-engineering",
+    "relationshipType": "required",
+    "rationale": "Feature choices make more sense after a first model exists.",
+    "confidence": 0.8,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "machine-learning-basics",
+    "dependentSkillId": "scikit-learn",
+    "relationshipType": "required",
+    "rationale": "scikit-learn is the usual toolkit for a first classical ML project.",
+    "confidence": 0.9,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "scikit-learn",
+    "dependentSkillId": "model-evaluation",
+    "relationshipType": "required",
+    "rationale": "Evaluation is practised on real model outputs.",
+    "confidence": 0.88,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "machine-learning-basics",
+    "dependentSkillId": "model-evaluation",
+    "relationshipType": "required",
+    "rationale": "Metrics only make sense after the training loop is understood.",
+    "confidence": 0.9,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "machine-learning-basics",
+    "dependentSkillId": "deep-learning",
+    "relationshipType": "required",
+    "rationale": "Deep learning builds on the same train, loss, and evaluation ideas.",
+    "confidence": 0.91,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "numpy",
+    "dependentSkillId": "deep-learning",
+    "relationshipType": "required",
+    "rationale": "Tensors and batches are easier after array thinking.",
+    "confidence": 0.82,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "deep-learning",
+    "dependentSkillId": "pytorch",
+    "relationshipType": "required",
+    "rationale": "PyTorch is a framework for the deep learning concepts.",
+    "confidence": 0.9,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "machine-learning-basics",
+    "dependentSkillId": "model-deployment",
+    "relationshipType": "required",
+    "rationale": "A model should exist before it is served.",
+    "confidence": 0.89,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "git-github",
+    "dependentSkillId": "model-deployment",
+    "relationshipType": "optional",
+    "rationale": "A published repo makes the deployed demo easier to share.",
+    "confidence": 0.68,
+    "optional": true
+  },
+  {
+    "prerequisiteSkillId": "rest-apis",
+    "dependentSkillId": "model-deployment",
+    "relationshipType": "optional",
+    "rationale": "Many demos expose the model through a small HTTP API.",
+    "confidence": 0.66,
+    "optional": true
+  },
+  {
+    "prerequisiteSkillId": "html",
+    "dependentSkillId": "css",
+    "relationshipType": "optional",
+    "rationale": "CSS styles HTML, but the two are often learned together.",
+    "confidence": 0.6,
+    "optional": true
+  },
+  {
+    "prerequisiteSkillId": "html",
+    "dependentSkillId": "javascript",
+    "relationshipType": "required",
+    "rationale": "Browser JavaScript usually starts by changing a page.",
+    "confidence": 0.85,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "javascript",
+    "dependentSkillId": "typescript",
+    "relationshipType": "required",
+    "rationale": "TypeScript is typed JavaScript.",
+    "confidence": 0.95,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "javascript",
+    "dependentSkillId": "react",
+    "relationshipType": "required",
+    "rationale": "React components are JavaScript functions and state.",
+    "confidence": 0.93,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "html",
+    "dependentSkillId": "react",
+    "relationshipType": "required",
+    "rationale": "React renders HTML-like UI.",
+    "confidence": 0.86,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "css",
+    "dependentSkillId": "react",
+    "relationshipType": "optional",
+    "rationale": "Styling helps a React UI, but components can be learned first.",
+    "confidence": 0.64,
+    "optional": true
+  },
+  {
+    "prerequisiteSkillId": "javascript",
+    "dependentSkillId": "rest-apis",
+    "relationshipType": "optional",
+    "rationale": "APIs can also be learned from Python or the command line.",
+    "confidence": 0.55,
+    "optional": true,
+    "alternativeGroup": "api-language"
+  },
+  {
+    "prerequisiteSkillId": "python-basics",
+    "dependentSkillId": "rest-apis",
+    "relationshipType": "optional",
+    "rationale": "Python is another common way to call and build APIs.",
+    "confidence": 0.55,
+    "optional": true,
+    "alternativeGroup": "api-language"
+  },
+  {
+    "prerequisiteSkillId": "react",
+    "dependentSkillId": "nextjs",
+    "relationshipType": "required",
+    "rationale": "Next.js is a React framework.",
+    "confidence": 0.94,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "html",
+    "dependentSkillId": "web-accessibility",
+    "relationshipType": "required",
+    "rationale": "Accessibility starts with page structure and labels.",
+    "confidence": 0.88,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "javascript",
+    "dependentSkillId": "frontend-testing",
+    "relationshipType": "required",
+    "rationale": "UI tests assert JavaScript behaviour.",
+    "confidence": 0.84,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "command-line",
+    "dependentSkillId": "linux-basics",
+    "relationshipType": "required",
+    "rationale": "Linux work starts in a terminal.",
+    "confidence": 0.9,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "command-line",
+    "dependentSkillId": "git-github",
+    "relationshipType": "optional",
+    "rationale": "Git is easier with a terminal, though GUI tools exist.",
+    "confidence": 0.62,
+    "optional": true
+  },
+  {
+    "prerequisiteSkillId": "linux-basics",
+    "dependentSkillId": "aws-cloud-concepts",
+    "relationshipType": "optional",
+    "rationale": "Cloud servers often run Linux, but concepts can start earlier.",
+    "confidence": 0.6,
+    "optional": true
+  },
+  {
+    "prerequisiteSkillId": "networking-basics",
+    "dependentSkillId": "aws-cloud-concepts",
+    "relationshipType": "optional",
+    "rationale": "Cloud networking is clearer after basic HTTP and DNS.",
+    "confidence": 0.63,
+    "optional": true
+  },
+  {
+    "prerequisiteSkillId": "aws-cloud-concepts",
+    "dependentSkillId": "iam-basics",
+    "relationshipType": "required",
+    "rationale": "IAM sits inside an AWS account and region model.",
+    "confidence": 0.92,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "aws-cloud-concepts",
+    "dependentSkillId": "amazon-s3",
+    "relationshipType": "required",
+    "rationale": "S3 is an AWS storage service.",
+    "confidence": 0.93,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "iam-basics",
+    "dependentSkillId": "amazon-s3",
+    "relationshipType": "optional",
+    "rationale": "Private buckets need IAM, but public demo buckets can come first.",
+    "confidence": 0.7,
+    "optional": true
+  },
+  {
+    "prerequisiteSkillId": "aws-cloud-concepts",
+    "dependentSkillId": "aws-lambda",
+    "relationshipType": "required",
+    "rationale": "Lambda is an AWS compute service.",
+    "confidence": 0.9,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "python-basics",
+    "dependentSkillId": "aws-lambda",
+    "relationshipType": "required",
+    "rationale": "A Lambda handler needs one supported language. Python is one path.",
+    "confidence": 0.75,
+    "optional": false,
+    "alternativeGroup": "lambda-language"
+  },
+  {
+    "prerequisiteSkillId": "javascript",
+    "dependentSkillId": "aws-lambda",
+    "relationshipType": "required",
+    "rationale": "A Lambda handler needs one supported language. JavaScript is another path.",
+    "confidence": 0.75,
+    "optional": false,
+    "alternativeGroup": "lambda-language"
+  },
+  {
+    "prerequisiteSkillId": "aws-lambda",
+    "dependentSkillId": "api-gateway",
+    "relationshipType": "required",
+    "rationale": "API Gateway commonly fronts a Lambda function.",
+    "confidence": 0.88,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "aws-cloud-concepts",
+    "dependentSkillId": "amazon-dynamodb",
+    "relationshipType": "required",
+    "rationale": "DynamoDB is an AWS data service.",
+    "confidence": 0.9,
+    "optional": false
+  },
+  {
+    "prerequisiteSkillId": "aws-lambda",
+    "dependentSkillId": "amazon-dynamodb",
+    "relationshipType": "optional",
+    "rationale": "A function often reads or writes a table, but the table can be learned alone.",
+    "confidence": 0.65,
+    "optional": true
+  },
+  {
+    "prerequisiteSkillId": "aws-cloud-concepts",
+    "dependentSkillId": "cloud-monitoring",
+    "relationshipType": "required",
+    "rationale": "Logs and metrics belong to a running cloud service.",
+    "confidence": 0.84,
+    "optional": false
+  }
+]

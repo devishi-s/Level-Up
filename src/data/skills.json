@@ -1,0 +1,282 @@
+[
+  {
+    "id": "command-line",
+    "name": "Command line",
+    "category": "tools",
+    "level": "beginner",
+    "description": "Navigate folders, run programs, and use a terminal with confidence.",
+    "aliases": ["cli", "terminal", "shell", "bash", "powershell"]
+  },
+  {
+    "id": "git-github",
+    "name": "Git and GitHub",
+    "category": "tools",
+    "level": "beginner",
+    "description": "Track changes, commit work, and publish a repository.",
+    "aliases": ["git", "github", "version control"]
+  },
+  {
+    "id": "python-basics",
+    "name": "Python basics",
+    "category": "programming",
+    "level": "beginner",
+    "description": "Variables, control flow, functions, and simple scripts.",
+    "aliases": ["python", "py"]
+  },
+  {
+    "id": "statistics-basics",
+    "name": "Statistics basics",
+    "category": "math",
+    "level": "beginner",
+    "description": "Mean, variance, distributions, and reading simple results.",
+    "aliases": ["stats", "statistics", "probability basics"]
+  },
+  {
+    "id": "jupyter",
+    "name": "Jupyter notebooks",
+    "category": "data",
+    "level": "beginner",
+    "description": "Explore data and keep analysis steps in a notebook.",
+    "aliases": ["jupyter", "notebook", "ipython"]
+  },
+  {
+    "id": "numpy",
+    "name": "NumPy",
+    "category": "data",
+    "level": "beginner",
+    "description": "Work with arrays and numerical operations in Python.",
+    "aliases": ["numpy", "np"]
+  },
+  {
+    "id": "pandas",
+    "name": "Pandas",
+    "category": "data",
+    "level": "beginner",
+    "description": "Load, clean, and transform tabular data.",
+    "aliases": ["pandas", "pd", "dataframes"]
+  },
+  {
+    "id": "data-visualization",
+    "name": "Data visualisation",
+    "category": "data",
+    "level": "beginner",
+    "description": "Plot data to inspect patterns before modelling.",
+    "aliases": ["matplotlib", "seaborn", "data viz", "data visualization"]
+  },
+  {
+    "id": "data-analysis",
+    "name": "Data analysis",
+    "category": "data",
+    "level": "intermediate",
+    "description": "Ask a question of a dataset and support the answer with evidence.",
+    "aliases": ["eda", "exploratory data analysis", "data analytics"]
+  },
+  {
+    "id": "sql-basics",
+    "name": "SQL basics",
+    "category": "data",
+    "level": "beginner",
+    "description": "Query tables with SELECT, WHERE, JOIN, and GROUP BY.",
+    "aliases": ["sql", "postgresql", "mysql"]
+  },
+  {
+    "id": "machine-learning-basics",
+    "name": "Machine learning basics",
+    "category": "ml",
+    "level": "intermediate",
+    "description": "Supervised learning, train/test split, and a first model.",
+    "aliases": ["ml", "machine learning", "supervised learning"]
+  },
+  {
+    "id": "feature-engineering",
+    "name": "Feature engineering",
+    "category": "ml",
+    "level": "intermediate",
+    "description": "Turn raw columns into features a model can use.",
+    "aliases": ["feature engineering", "features"]
+  },
+  {
+    "id": "scikit-learn",
+    "name": "scikit-learn",
+    "category": "ml",
+    "level": "intermediate",
+    "description": "Train and evaluate classic models with a standard Python toolkit.",
+    "aliases": ["sklearn", "scikit learn", "scikit-learn"]
+  },
+  {
+    "id": "model-evaluation",
+    "name": "Model evaluation",
+    "category": "ml",
+    "level": "intermediate",
+    "description": "Choose metrics, spot overfitting, and compare models fairly.",
+    "aliases": ["metrics", "evaluation", "cross validation"]
+  },
+  {
+    "id": "deep-learning",
+    "name": "Deep learning",
+    "category": "ml",
+    "level": "advanced",
+    "description": "Neural networks, training loops, and when deep models are useful.",
+    "aliases": ["neural networks", "dl", "deep learning"]
+  },
+  {
+    "id": "pytorch",
+    "name": "PyTorch",
+    "category": "ml",
+    "level": "advanced",
+    "description": "Build and train a small neural network in PyTorch.",
+    "aliases": ["pytorch", "torch"]
+  },
+  {
+    "id": "model-deployment",
+    "name": "Model deployment",
+    "category": "ml",
+    "level": "intermediate",
+    "description": "Expose a trained model behind a simple API or demo.",
+    "aliases": ["mlops basics", "model serving", "deploy model"]
+  },
+  {
+    "id": "html",
+    "name": "HTML",
+    "category": "web",
+    "level": "beginner",
+    "description": "Structure a page with semantic HTML.",
+    "aliases": ["html", "html5"]
+  },
+  {
+    "id": "css",
+    "name": "CSS",
+    "category": "web",
+    "level": "beginner",
+    "description": "Layout, spacing, and responsive styling.",
+    "aliases": ["css", "css3", "flexbox", "grid"]
+  },
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "category": "web",
+    "level": "beginner",
+    "description": "Add behaviour in the browser with modern JavaScript.",
+    "aliases": ["js", "javascript", "ecmascript"]
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "category": "web",
+    "level": "intermediate",
+    "description": "Add types to JavaScript for safer application code.",
+    "aliases": ["ts", "typescript"]
+  },
+  {
+    "id": "react",
+    "name": "React",
+    "category": "web",
+    "level": "intermediate",
+    "description": "Build UI from components, state, and props.",
+    "aliases": ["react", "reactjs", "react.js"]
+  },
+  {
+    "id": "rest-apis",
+    "name": "REST APIs",
+    "category": "web",
+    "level": "beginner",
+    "description": "Call and design simple HTTP APIs.",
+    "aliases": ["rest", "api", "http api", "apis"]
+  },
+  {
+    "id": "nextjs",
+    "name": "Next.js",
+    "category": "web",
+    "level": "intermediate",
+    "description": "Ship a React app with routing and server rendering.",
+    "aliases": ["next", "next.js", "nextjs"]
+  },
+  {
+    "id": "web-accessibility",
+    "name": "Web accessibility",
+    "category": "web",
+    "level": "beginner",
+    "description": "Make pages usable with keyboard, labels, and contrast.",
+    "aliases": ["a11y", "accessibility", "wcag"]
+  },
+  {
+    "id": "frontend-testing",
+    "name": "Frontend testing",
+    "category": "web",
+    "level": "intermediate",
+    "description": "Check UI behaviour with unit or component tests.",
+    "aliases": ["jest", "vitest", "testing library", "frontend tests"]
+  },
+  {
+    "id": "linux-basics",
+    "name": "Linux basics",
+    "category": "cloud",
+    "level": "beginner",
+    "description": "Use a Linux shell, files, and permissions.",
+    "aliases": ["linux", "ubuntu"]
+  },
+  {
+    "id": "networking-basics",
+    "name": "Networking basics",
+    "category": "cloud",
+    "level": "beginner",
+    "description": "Understand IP, DNS, HTTP, and ports at a practical level.",
+    "aliases": ["networking", "tcp ip", "dns"]
+  },
+  {
+    "id": "aws-cloud-concepts",
+    "name": "AWS cloud concepts",
+    "category": "cloud",
+    "level": "beginner",
+    "description": "Regions, accounts, and the shared responsibility model.",
+    "aliases": ["aws", "cloud", "amazon web services"]
+  },
+  {
+    "id": "iam-basics",
+    "name": "IAM basics",
+    "category": "cloud",
+    "level": "beginner",
+    "description": "Users, roles, and least-privilege access.",
+    "aliases": ["iam", "aws iam"]
+  },
+  {
+    "id": "amazon-s3",
+    "name": "Amazon S3",
+    "category": "cloud",
+    "level": "beginner",
+    "description": "Store and retrieve files with access controls.",
+    "aliases": ["s3", "amazon s3"]
+  },
+  {
+    "id": "aws-lambda",
+    "name": "AWS Lambda",
+    "category": "cloud",
+    "level": "intermediate",
+    "description": "Run a small function in response to an event.",
+    "aliases": ["lambda", "aws lambda", "serverless"]
+  },
+  {
+    "id": "amazon-dynamodb",
+    "name": "Amazon DynamoDB",
+    "category": "cloud",
+    "level": "intermediate",
+    "description": "Store application data in a managed key-value table.",
+    "aliases": ["dynamodb", "dynamo"]
+  },
+  {
+    "id": "api-gateway",
+    "name": "API Gateway",
+    "category": "cloud",
+    "level": "intermediate",
+    "description": "Expose Lambda functions as HTTP endpoints.",
+    "aliases": ["api gateway", "amazon api gateway"]
+  },
+  {
+    "id": "cloud-monitoring",
+    "name": "Cloud monitoring",
+    "category": "cloud",
+    "level": "beginner",
+    "description": "Read logs and basic metrics for a running service.",
+    "aliases": ["cloudwatch", "monitoring", "logs"]
+  }
+]
