@@ -162,7 +162,6 @@ function hasDraftInput(draft: InputDraft): boolean {
 
       if (!extractedStudent) {
         setError("Add your profile text, a PDF, or a public GitHub username first.");
-        setBusy(false);
         return;
       }
 
@@ -170,7 +169,6 @@ function hasDraftInput(draft: InputDraft): boolean {
         setError(
           "Add their profile text, a PDF, or a public GitHub username — or pick a career role instead.",
         );
-        setBusy(false);
         return;
       }
 
@@ -203,6 +201,7 @@ function hasDraftInput(draft: InputDraft): boolean {
       setError(
         err instanceof Error ? err.message : "Something went wrong extracting your profile.",
       );
+    } finally {
       setBusy(false);
     }
   }
