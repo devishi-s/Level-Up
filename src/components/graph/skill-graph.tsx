@@ -40,11 +40,13 @@ export function SkillGraph({
   dependencies,
   selectedId,
   onSelect,
+  className = "h-[640px]",
 }: {
   readiness: SkillReadiness[];
   dependencies: Dependency[];
   selectedId: string | null;
   onSelect: (skillId: string) => void;
+  className?: string;
 }) {
   const { nodes, edges } = useMemo(() => {
     const layoutNodes = readiness.map((skill) => ({
@@ -86,7 +88,7 @@ export function SkillGraph({
   }, [dependencies, readiness, selectedId]);
 
   return (
-    <div className="h-[640px] w-full overflow-hidden rounded-2xl border border-ice bg-frost">
+    <div className={`${className} w-full overflow-hidden rounded-2xl border border-ice bg-frost`}>
       <ReactFlow
         nodes={nodes}
         edges={edges}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { ComparedSkillCard } from "@/components/compare/compared-skill-card";
 import { Card } from "@/components/ui";
 import { compareProfiles } from "@/lib/compare/compareProfiles";
@@ -8,16 +8,19 @@ import { addCorrection } from "@/lib/compare/corrections";
 import type { ExtractedProfile, StudentProfile } from "@/types/models";
 
 export function ComparisonBoard({
-  initialStudent,
+  student,
   target,
+  roleId,
+  onStudentChange,
 }: {
-  initialStudent: StudentProfile;
+  student: StudentProfile;
   target: ExtractedProfile;
+  roleId?: string;
+  onStudentChange: (student: StudentProfile) => void;
 }) {
-  const [student, setStudent] = useState(initialStudent);
   const comparison = useMemo(
-    () => compareProfiles(student, target),
-    [student, target],
+    () => compareProfiles(student, target, roleId),
+    [student, target, roleId],
   );
 
   return (
@@ -44,9 +47,7 @@ export function ComparisonBoard({
                 key={skill.skillId}
                 skill={skill}
                 onCorrect={(skillId, kind, note) => {
-                  setStudent((current) =>
-                    addCorrection(current, { skillId, kind, note }),
-                  );
+                  onStudentChange(addCorrection(student, { skillId, kind, note }));
                 }}
               />
             ))}

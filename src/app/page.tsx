@@ -1,49 +1,29 @@
-import { ButtonLink, Card, SectionHeader } from "@/components/ui";
+import { ButtonLink } from "@/components/ui";
 
 export default function Home() {
   return (
-    <main className="flex w-full flex-col gap-6">
-      <SectionHeader
-        kicker="Winter Hacks"
-        title="Inspired by someone's journey? Level up your winter break."
-        body="Choose a profile that inspires you. We'll show you where you stand today and turn your break into a plan you can actually finish."
-      />
-
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <ButtonLink href="/start" className="text-lg">
-          Start my winter map
-        </ButtonLink>
-        <ButtonLink href="/review" variant="secondary">
-          Peek at sample skills
-        </ButtonLink>
-        <ButtonLink href="/compare" variant="ghost">
-          See the sample comparison
-        </ButtonLink>
-        <ButtonLink href="/graph" variant="secondary">
-          See the skill graph
-        </ButtonLink>
-      </div>
-
-      <div className="grid items-stretch gap-4 md:grid-cols-3">
-        <Card tone="wine" className="h-full">
-          <h2 className="text-2xl font-bold">You first</h2>
-          <p className="mt-2">
-            Your starting point is not a disadvantage. It's where the roadmap begins.
+    <main className="flex min-h-[70vh] flex-col items-center justify-center">
+      <section className="lu-card-wine flex w-full flex-col items-center gap-8 rounded-3xl border border-wine bg-wine px-6 py-14 text-center text-cream shadow-glow sm:px-12 sm:py-16">
+        <p className="rounded-full border border-cream/30 bg-cream/10 px-4 py-1 text-xs font-extrabold uppercase tracking-[0.2em] text-cream">
+          Winter Break Navigator
+        </p>
+        <div className="flex flex-col items-center gap-4">
+          <h1 className="max-w-2xl text-5xl font-extrabold leading-[1.03] tracking-tight text-cream sm:text-7xl">
+            Level up your winter break.
+          </h1>
+          <p className="max-w-md text-base text-cream/90 sm:text-lg">
+            Tell us where you are. We&apos;ll show you a plan that fits your
+            break and ends with something you can actually finish.
           </p>
-        </Card>
-        <Card tone="wine" className="h-full">
-          <h2 className="text-2xl font-bold">A direction</h2>
-          <p className="mt-2">
-            A profile shows what someone achieved. We help you find a next step.
-          </p>
-        </Card>
-        <Card tone="wine" className="h-full">
-          <h2 className="text-2xl font-bold">One level a week</h2>
-          <p className="mt-2">
-            The plan fits your break hours. Leftovers wait calmly in After the break.
-          </p>
-        </Card>
-      </div>
+        </div>
+        <ButtonLink
+          href="/start"
+          variant="primary"
+          className="border-ink bg-ink px-9 py-3.5 text-lg font-extrabold text-cream hover:bg-ink/90"
+        >
+          Start climbing
+        </ButtonLink>
+      </section>
     </main>
   );
 }

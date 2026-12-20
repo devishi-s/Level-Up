@@ -1,0 +1,83 @@
+[
+  {
+    "id": "ml-prediction-demo",
+    "roleId": "ai-ml-engineer",
+    "name": "Publish a small prediction model",
+    "description": "Train a simple model on a public dataset, check how well it works, and publish the notebook on GitHub.",
+    "effortHours": 8,
+    "minimumEffortHours": 4,
+    "usesSkillIds": ["pandas", "scikit-learn", "git-github"]
+  },
+  {
+    "id": "data-story-notebook",
+    "roleId": "ai-ml-engineer",
+    "name": "Publish a data story notebook",
+    "description": "Clean a small dataset, chart three findings, and publish the notebook on GitHub.",
+    "effortHours": 6,
+    "minimumEffortHours": 3,
+    "usesSkillIds": ["pandas", "data-visualization"]
+  },
+  {
+    "id": "ai-ml-learning-log",
+    "roleId": "ai-ml-engineer",
+    "name": "Publish your winter learning log",
+    "description": "Write a short README that shows what you built and learned this break, with links to your work.",
+    "effortHours": 3,
+    "minimumEffortHours": 1,
+    "usesSkillIds": []
+  },
+  {
+    "id": "accessible-react-app",
+    "roleId": "frontend-developer",
+    "name": "Publish an accessible React app",
+    "description": "Build a small React app that works with a keyboard and screen reader, and deploy it.",
+    "effortHours": 8,
+    "minimumEffortHours": 4,
+    "usesSkillIds": ["react", "web-accessibility", "git-github"]
+  },
+  {
+    "id": "personal-site",
+    "roleId": "frontend-developer",
+    "name": "Publish a personal site",
+    "description": "Build a one-page site with HTML and CSS that introduces you and your projects.",
+    "effortHours": 6,
+    "minimumEffortHours": 3,
+    "usesSkillIds": ["html", "css"]
+  },
+  {
+    "id": "frontend-learning-log",
+    "roleId": "frontend-developer",
+    "name": "Publish your winter learning log",
+    "description": "Write a short README that shows what you built and learned this break, with links to your work.",
+    "effortHours": 3,
+    "minimumEffortHours": 1,
+    "usesSkillIds": []
+  },
+  {
+    "id": "serverless-api",
+    "roleId": "cloud-engineer",
+    "name": "Publish a small serverless API",
+    "description": "Ship one Lambda function behind API Gateway that reads and writes a DynamoDB table.",
+    "effortHours": 8,
+    "minimumEffortHours": 4,
+    "usesSkillIds": ["aws-lambda", "api-gateway", "amazon-dynamodb"]
+  },
+  {
+    "id": "static-site-s3",
+    "roleId": "cloud-engineer",
+    "name": "Host a static site on S3",
+    "description": "Host a simple page on S3 with safe, least-privilege access settings.",
+    "effortHours": 5,
+    "minimumEffortHours": 2,
+    "usesSkillIds": ["amazon-s3", "iam-basics"]
+  },
+  {
+    "id": "cloud-learning-log",
+    "roleId": "cloud-engineer",
+    "name": "Publish your winter learning log",
+    "description": "Write a short README that shows what you built and learned this break, with links to your work.",
+    "effortHours": 3,
+    "minimumEffortHours": 1,
+    "usesSkillIds": []
+  }
+]

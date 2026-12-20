@@ -50,8 +50,19 @@ export interface Skill {
   name: string;
   category: SkillCategory;
   level: SkillLevel;
+  effortHours?: number;
   description: string;
   aliases: string[];
+}
+
+export interface FinaleProject {
+  id: string;
+  roleId: string;
+  name: string;
+  description: string;
+  effortHours: number;
+  minimumEffortHours: number;
+  usesSkillIds: string[];
 }
 
 export interface Dependency {

@@ -5,10 +5,7 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   { href: "/start", label: "Start", hint: "Set up both profiles" },
-  { href: "/review", label: "Review", hint: "See extracted skills" },
-  { href: "/compare", label: "Compare", hint: "Check the gaps" },
-  { href: "/graph", label: "Graph", hint: "Ready and blocked skills" },
-  { href: "/preview", label: "Preview", hint: "Later planner screens" },
+  { href: "/home", label: "Plan", hint: "Your break roadmap" },
 ];
 
 export function SideNav({ onNavigate }: { onNavigate?: () => void }) {
