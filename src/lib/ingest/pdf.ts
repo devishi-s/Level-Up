@@ -1,5 +1,9 @@
 import { extractText } from "unpdf";
-import { ingestPastedText } from "@/lib/ingest/paste";
+import {
+  ingestPastedText,
+  ingestPastedTextEnhanced,
+  type ExtractionEnhancer,
+} from "@/lib/ingest/paste";
 import type { ExtractedProfile } from "@/types/models";
 
 const MAX_PDF_BYTES = 2 * 1024 * 1024;
@@ -7,6 +11,7 @@ const MAX_PDF_BYTES = 2 * 1024 * 1024;
 export async function ingestPdfBytes(
   bytes: Uint8Array,
   fileName = "resume.pdf",
+  enhance?: ExtractionEnhancer,
 ): Promise<ExtractedProfile> {
   if (bytes.byteLength === 0) {
     return emptyPdf(fileName, "The PDF file is empty.");
@@ -24,12 +29,15 @@ export async function ingestPdfBytes(
     return emptyPdf(fileName, "No readable text was found in this PDF.");
   }
 
-  const result = ingestPastedText(text, {
-    sourceType: "resume_pdf",
-    sourceReference: fileName,
-  });
+  const options = { sourceType: "resume_pdf" as const, sourceReference: fileName };
+  return enhance
+    ? ingestPastedTextEnhanced(text, enhance, options)
+    : ingestPastedText(text, options);
+}
 
-  return result;
+/** True when the bytes passed every check and are worth keeping. */
+export function isStorablePdf(bytes: Uint8Array): boolean {
+  return bytes.byteLength > 0 && bytes.byteLength <= MAX_PDF_BYTES && looksLikePdf(bytes);
 }
 
 function looksLikePdf(bytes: Uint8Array): boolean {

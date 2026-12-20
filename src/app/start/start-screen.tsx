@@ -155,10 +155,9 @@ function hasDraftInput(draft: InputDraft): boolean {
 
     setBusy(true);
     try {
-      const [extractedStudent, extractedTarget] = await Promise.all([
-        extractDraft(yours),
-        showRoles ? Promise.resolve(null) : extractDraft(theirs),
-      ]);
+      // Sequential so a first-visit PDF upload creates one plan ID, not two.
+      const extractedStudent = await extractDraft(yours);
+      const extractedTarget = showRoles ? null : await extractDraft(theirs);
 
       if (!extractedStudent) {
         setError("Add your profile text, a PDF, or a public GitHub username first.");

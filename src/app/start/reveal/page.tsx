@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { ButtonLink, Card, SectionHeader } from "@/components/ui";
 import { compareProfiles } from "@/lib/compare/compareProfiles";
 import { buildStage4Plan } from "@/lib/scoring/stage4Plan";
-import { usePlanSession, useToday } from "@/lib/session/planSession";
+import { usePlanLoaded, usePlanSession, useToday } from "@/lib/session/planSession";
 
 const STATE_LINE: Record<string, string> = {
   ready: "You can start this now.",
@@ -17,6 +17,7 @@ const STATE_LINE: Record<string, string> = {
 export default function RevealPage() {
   const today = useToday();
   const session = usePlanSession(today);
+  const loaded = usePlanLoaded();
 
   const computed = useMemo(() => {
     if (!session) return null;
@@ -31,7 +32,7 @@ export default function RevealPage() {
     };
   }, [session]);
 
-  if (!today) {
+  if (!today || (!session && !loaded)) {
     return <p className="text-muted">Loading your starting point…</p>;
   }
 

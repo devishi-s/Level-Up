@@ -7,6 +7,7 @@ import { SkillGraph } from "@/components/graph/skill-graph";
 import { SkillDrawer } from "@/components/home/skill-drawer";
 import { RoadmapList } from "@/components/plan/roadmap-list";
 import { StudyPace } from "@/components/plan/study-pace";
+import { DeleteDataCard } from "@/components/progress/delete-data-card";
 import { ProgressPanel } from "@/components/progress/progress-panel";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ProjectDrawer } from "@/components/projects/project-drawer";
@@ -24,6 +25,7 @@ import { projectById, whyThisProject } from "@/lib/projects/catalogue";
 import { buildStage5Plan } from "@/lib/schedule/stage5Plan";
 import {
   savePlanSession,
+  usePlanLoaded,
   usePlanSession,
   useToday,
   type PlanSession,
@@ -78,6 +80,7 @@ function UpdateCard({
 export function HomeScreen() {
   const today = useToday();
   const session = usePlanSession(today);
+  const loaded = usePlanLoaded();
   const [tab, setTab] = useState("plan");
   const [showSetup, setShowSetup] = useState(false);
   const [unlocks, setUnlocks] = useState<string[] | null>(null);
@@ -99,7 +102,7 @@ export function HomeScreen() {
     [session, today],
   );
 
-  if (!today) {
+  if (!today || (!session && !loaded)) {
     return <p className="text-muted">Loading your plan…</p>;
   }
 
@@ -342,14 +345,17 @@ export function HomeScreen() {
       ) : null}
 
       {tab === "progress" ? (
-        <ProgressPanel
-          events={session.progress}
-          plannedCount={roadmapIds.size + 1}
-          nameOf={milestoneName}
-          isProject={isProject}
-          canOpen={(milestoneId) => isProject(milestoneId) || visibleIds.has(milestoneId)}
-          onOpen={openMilestone}
-        />
+        <div className="flex flex-col gap-5">
+          <ProgressPanel
+            events={session.progress}
+            plannedCount={roadmapIds.size + 1}
+            nameOf={milestoneName}
+            isProject={isProject}
+            canOpen={(milestoneId) => isProject(milestoneId) || visibleIds.has(milestoneId)}
+            onOpen={openMilestone}
+          />
+          <DeleteDataCard />
+        </div>
       ) : null}
 
       {mapFullscreen ? (

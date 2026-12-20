@@ -1,4 +1,5 @@
-import { ingestPastedText } from "@/lib/ingest/paste";
+import { enhanceWithBedrock } from "@/lib/extract/bedrockExtractor";
+import { ingestPastedTextEnhanced } from "@/lib/ingest/paste";
 
 export async function POST(request: Request) {
   const body = (await request.json()) as { text?: string };
@@ -6,5 +7,5 @@ export async function POST(request: Request) {
   if (!text) {
     return Response.json({ error: "Paste some profile text first." }, { status: 400 });
   }
-  return Response.json(ingestPastedText(text));
+  return Response.json(await ingestPastedTextEnhanced(text, enhanceWithBedrock));
 }

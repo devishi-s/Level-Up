@@ -1,4 +1,8 @@
-import { ingestPdfBytes } from "@/lib/ingest/pdf";
+import { enhanceWithBedrock } from "@/lib/extract/bedrockExtractor";
+import { ingestPdfBytes, isStorablePdf } from "@/lib/ingest/pdf";
+import { ensurePlanId } from "@/lib/storage/planId";
+import { savePdf } from "@/lib/storage/planStore";
+import { pdfBucketName } from "@/lib/aws/config";
 
 export async function POST(request: Request) {
   const form = await request.formData();
@@ -11,5 +15,15 @@ export async function POST(request: Request) {
   }
 
   const bytes = new Uint8Array(await file.arrayBuffer());
-  return Response.json(await ingestPdfBytes(bytes, file.name));
+  const profile = await ingestPdfBytes(bytes, file.name, enhanceWithBedrock);
+
+  if (pdfBucketName() && isStorablePdf(bytes)) {
+    try {
+      await savePdf(await ensurePlanId(), file.name, bytes);
+    } catch (error) {
+      console.error("Storing the PDF failed", error);
+    }
+  }
+
+  return Response.json(profile);
 }
