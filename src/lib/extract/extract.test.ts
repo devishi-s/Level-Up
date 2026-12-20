@@ -10,8 +10,9 @@ import { ingestManualSkills } from "@/lib/ingest/manual";
 import { ingestPastedText } from "@/lib/ingest/paste";
 import { ingestPdfBytes } from "@/lib/ingest/pdf";
 import { makeSimplePdf } from "@/lib/ingest/makeSimplePdf";
+import type { ExtractedProfile } from "@/types/models";
 
-function skillMap(result: { skills: { skillId: string; applicationSignal: string; evidence: unknown[] }[] }) {
+function skillMap(result: ExtractedProfile) {
   return new Map(result.skills.map((skill) => [skill.skillId, skill]));
 }
 

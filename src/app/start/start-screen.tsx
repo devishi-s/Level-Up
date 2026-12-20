@@ -3,10 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, ProgressDots, Tabs } from "@/components/ui";
-import {
-  sampleStudentProfile,
-  sampleTargetProfile,
-} from "@/lib/compare/compareProfiles";
+import { roleTargetProfile } from "@/lib/compare/compareProfiles";
 import {
   DEFAULT_WEEKS,
   validateBreakPlan,
@@ -118,10 +115,30 @@ export function StartScreen({ roles }: { roles: WizardRole[] }) {
     setStep(step - 1);
   }
 
+function hasDraftInput(draft: InputDraft): boolean {
+  if (draft.tab === "github") return draft.github.trim().length > 0;
+  if (draft.tab === "pdf") return draft.file !== null;
+  return draft.text.trim().length > 0;
+}
+
   async function next() {
     setError(null);
-    if (step < STEP_TITLES.length - 1) {
-      setStep(step + 1);
+    if (step === 0) {
+      if (!hasDraftInput(yours)) {
+        setError("Add your profile text, a PDF, or a public GitHub username to continue.");
+        return;
+      }
+      setStep(1);
+      return;
+    }
+    if (step === 1) {
+      if (!showRoles && !hasDraftInput(theirs)) {
+        setError(
+          "Add their profile text, a PDF, or a public GitHub username — or pick a career role instead.",
+        );
+        return;
+      }
+      setStep(2);
       return;
     }
 
@@ -140,31 +157,45 @@ export function StartScreen({ roles }: { roles: WizardRole[] }) {
     try {
       const [extractedStudent, extractedTarget] = await Promise.all([
         extractDraft(yours),
-        extractDraft(theirs),
+        showRoles ? Promise.resolve(null) : extractDraft(theirs),
       ]);
 
-      const student: StudentProfile = extractedStudent
-        ? {
-            id: "student-live",
-            sources: [extractedStudent.sourceType],
-            education: [],
-            experience: [],
-            preferences: [],
-            extracted: extractedStudent,
-            corrections: [],
-            availableWeeklyHours: hours,
-          }
-        : { ...sampleStudentProfile(), availableWeeklyHours: hours };
+      if (!extractedStudent) {
+        setError("Add your profile text, a PDF, or a public GitHub username first.");
+        setBusy(false);
+        return;
+      }
 
-      const target: ExtractedProfile =
-        extractedTarget ?? sampleTargetProfile();
+      if (!showRoles && !extractedTarget) {
+        setError(
+          "Add their profile text, a PDF, or a public GitHub username — or pick a career role instead.",
+        );
+        setBusy(false);
+        return;
+      }
+
+      const student: StudentProfile = {
+        id: "student-live",
+        sources: [extractedStudent.sourceType],
+        education: [],
+        experience: [],
+        preferences: [],
+        extracted: extractedStudent,
+        corrections: [],
+        availableWeeklyHours: hours,
+      };
+
+      const target: ExtractedProfile = showRoles
+        ? roleTargetProfile(roleId)
+        : extractedTarget!;
 
       savePlanSession({
         student,
         target,
         roleId,
         breakPlan,
-        completedSkillIds: [],
+        progress: [],
+        swaps: [],
       });
 
       router.push("/start/building");
@@ -200,12 +231,14 @@ export function StartScreen({ roles }: { roles: WizardRole[] }) {
 
       {step === 1 ? (
         <div className="flex flex-col gap-5">
-          <ProfileInput
-            who="their"
-            hint="Paste the profile of someone you admire, or their public GitHub username."
-            draft={theirs}
-            onChange={setTheirs}
-          />
+          {showRoles ? null : (
+            <ProfileInput
+              who="their"
+              hint="Paste the profile of someone you admire, or their public GitHub username."
+              draft={theirs}
+              onChange={setTheirs}
+            />
+          )}
           <div className="flex flex-col gap-3">
             <button
               type="button"
@@ -213,7 +246,7 @@ export function StartScreen({ roles }: { roles: WizardRole[] }) {
               aria-expanded={showRoles}
               onClick={() => setShowRoles((current) => !current)}
             >
-              Pick a career role instead
+              {showRoles ? "Use a person's profile instead" : "Pick a career role instead"}
             </button>
             {showRoles ? (
               <div className="flex flex-wrap gap-2">
@@ -237,9 +270,10 @@ export function StartScreen({ roles }: { roles: WizardRole[] }) {
                 })}
               </div>
             ) : null}
-            {chosenRole ? (
+            {showRoles && chosenRole ? (
               <p className="text-sm text-muted">
-                Heading toward {chosenRole.name}.
+                Heading toward {chosenRole.name}. This role becomes the profile you
+                compare against.
               </p>
             ) : null}
           </div>

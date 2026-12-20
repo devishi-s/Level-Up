@@ -15,7 +15,8 @@ const STATE_LINE: Record<string, string> = {
 };
 
 export default function RevealPage() {
-  const session = usePlanSession(useToday());
+  const today = useToday();
+  const session = usePlanSession(today);
 
   const computed = useMemo(() => {
     if (!session) return null;
@@ -30,8 +31,22 @@ export default function RevealPage() {
     };
   }, [session]);
 
-  if (!computed) {
+  if (!today) {
     return <p className="text-muted">Loading your starting point…</p>;
+  }
+
+  if (!computed) {
+    return (
+      <Card>
+        <h2 className="text-2xl font-extrabold">Start with your profile</h2>
+        <p className="mt-2 text-sm text-muted">
+          Add your public GitHub username, a PDF, or profile text to see your starting point.
+        </p>
+        <div className="mt-4">
+          <ButtonLink href="/start">Go to start</ButtonLink>
+        </div>
+      </Card>
+    );
   }
 
   const { comparison, plan } = computed;

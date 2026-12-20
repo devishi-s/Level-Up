@@ -7,6 +7,8 @@ import { bestEvidence, statusForStudentSkill } from "@/lib/compare/skillStatus";
 import { statusExplanation } from "@/lib/compare/statusCopy";
 import { loadSkillGraph } from "@/lib/graph/loadGraph";
 import { ingestPastedText } from "@/lib/ingest/paste";
+import { progressOverride } from "@/lib/progress/milestones";
+import type { ProgressEvent } from "@/types/models";
 import type {
   CorrectionKind,
   ExtractedProfile,
@@ -63,6 +65,7 @@ export function compareProfiles(
   student: StudentProfile,
   target: ExtractedProfile,
   roleId = "ai-ml-engineer",
+  progress: ProgressEvent[] = [],
 ): ComparisonResult {
   const graph = loadSkillGraph();
   const role = graph.roles.find((item) => item.id === roleId) ?? graph.roles[0];
@@ -80,7 +83,8 @@ export function compareProfiles(
   const skills = relevant.map((ref) => {
     const studentSkill = studentSkills.get(ref.skillId);
     const targetSkill = targetSkills.get(ref.skillId);
-    const status = statusForStudentSkill(studentSkill);
+    const status =
+      progressOverride(progress, ref.skillId) ?? statusForStudentSkill(studentSkill);
     const removedByStudent =
       latestCorrection.get(ref.skillId) === "remove_extraction" && !studentSkill;
 
@@ -125,6 +129,34 @@ export function sampleStudentProfile(): StudentProfile {
       sourceReference: "fixture:student",
     }),
     corrections: [],
+  };
+}
+
+/** A target built from a career role in the skill graph, used instead of a person's profile. */
+export function roleTargetProfile(roleId: string): ExtractedProfile {
+  const graph = loadSkillGraph();
+  const role = graph.roles.find((item) => item.id === roleId) ?? graph.roles[0];
+  const names = new Map(graph.skills.map((skill) => [skill.id, skill.name]));
+  const sourceReference = `role:${role.id}`;
+  return {
+    sourceType: "role_model",
+    sourceReference,
+    skills: role.skills.map((ref) => ({
+      skillId: ref.skillId,
+      name: names.get(ref.skillId) ?? ref.skillId,
+      applicationSignal: "demonstrated",
+      evidence: [
+        {
+          skillId: ref.skillId,
+          evidenceType: "work",
+          applicationSignal: "demonstrated",
+          sourceReference,
+          excerpt: `Listed as a ${GROUP_LABELS[ref.relevance].toLowerCase()} skill for ${role.name}.`,
+          confidence: 1,
+        },
+      ],
+    })),
+    warnings: [],
   };
 }
 

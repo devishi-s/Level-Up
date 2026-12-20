@@ -58,9 +58,6 @@ export function addCorrection(
   correction: Omit<SkillCorrection, "createdAt"> & { createdAt?: string },
 ): StudentProfile {
   const note = correction.note.trim();
-  if (correction.kind === "confirm_known" && !note) {
-    throw new Error("Confirming a skill needs evidence or a note.");
-  }
 
   return {
     ...student,

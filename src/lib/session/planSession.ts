@@ -1,64 +1,52 @@
 import { useSyncExternalStore } from "react";
-import {
-  sampleStudentProfile,
-  sampleTargetProfile,
-} from "@/lib/compare/compareProfiles";
-import { DEFAULT_WEEKS, todayIso, type BreakPlanInput } from "@/lib/schedule/breakPlan";
-import type { ExtractedProfile, StudentProfile } from "@/types/models";
+import { todayIso, type BreakPlanInput } from "@/lib/schedule/breakPlan";
+import type {
+  ExtractedProfile,
+  ProgressEvent,
+  SkillSwap,
+  StudentProfile,
+} from "@/types/models";
 
-const STORAGE_KEY = "levelup.planSession.v2";
+const STORAGE_KEY = "levelup.planSession.v3";
 
 export interface PlanSession {
   student: StudentProfile;
   target: ExtractedProfile;
   roleId: string;
   breakPlan: BreakPlanInput;
-  completedSkillIds: string[];
+  progress: ProgressEvent[];
+  swaps: SkillSwap[];
 }
 
-function defaultPlanSession(today: string): PlanSession {
-  const student = sampleStudentProfile();
-  return {
-    student,
-    target: sampleTargetProfile(),
-    roleId: "ai-ml-engineer",
-    breakPlan: {
-      startDate: today,
-      numberOfWeeks: DEFAULT_WEEKS,
-      hoursPerWeek: student.availableWeeklyHours,
-    },
-    completedSkillIds: [],
-  };
-}
-
-function parseSession(raw: string | null, today: string): PlanSession {
-  const fallback = defaultPlanSession(today);
-  if (!raw) return fallback;
+function parseSession(raw: string | null): PlanSession | null {
+  if (!raw) return null;
   try {
     const parsed = JSON.parse(raw) as Partial<PlanSession>;
-    const breakPlan =
-      parsed.breakPlan &&
-      typeof parsed.breakPlan.startDate === "string" &&
-      typeof parsed.breakPlan.hoursPerWeek === "number"
-        ? parsed.breakPlan
-        : fallback.breakPlan;
+    if (
+      !parsed.student ||
+      !parsed.target ||
+      !parsed.breakPlan ||
+      typeof parsed.breakPlan.startDate !== "string" ||
+      typeof parsed.breakPlan.hoursPerWeek !== "number"
+    ) {
+      return null;
+    }
     return {
-      student: parsed.student ?? fallback.student,
-      target: parsed.target ?? fallback.target,
-      roleId: parsed.roleId ?? fallback.roleId,
-      breakPlan,
-      completedSkillIds: Array.isArray(parsed.completedSkillIds)
-        ? parsed.completedSkillIds
-        : [],
+      student: parsed.student,
+      target: parsed.target,
+      roleId: parsed.roleId ?? "ai-ml-engineer",
+      breakPlan: parsed.breakPlan,
+      progress: Array.isArray(parsed.progress) ? parsed.progress : [],
+      swaps: Array.isArray(parsed.swaps) ? parsed.swaps : [],
     };
   } catch {
-    return fallback;
+    return null;
   }
 }
 
 // Session storage can be unavailable in private browsing, so an in-memory copy backs it up.
 let memoryRaw: string | null = null;
-let cached: { raw: string | null; today: string; session: PlanSession } | null = null;
+let cached: { raw: string | null; session: PlanSession | null } | null = null;
 const listeners = new Set<() => void>();
 
 function readRaw(): string | null {
@@ -69,10 +57,10 @@ function readRaw(): string | null {
   }
 }
 
-function snapshot(today: string): PlanSession {
+function snapshot(): PlanSession | null {
   const raw = readRaw();
-  if (!cached || cached.raw !== raw || cached.today !== today) {
-    cached = { raw, today, session: parseSession(raw, today) };
+  if (!cached || cached.raw !== raw) {
+    cached = { raw, session: parseSession(raw) };
   }
   return cached.session;
 }
@@ -102,7 +90,7 @@ export function useToday(): string | null {
 export function usePlanSession(today: string | null): PlanSession | null {
   return useSyncExternalStore(
     subscribe,
-    () => (today ? snapshot(today) : null),
+    () => (today ? snapshot() : null),
     () => null,
   );
 }

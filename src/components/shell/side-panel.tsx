@@ -8,14 +8,14 @@ export function SidePanel() {
 
   return (
     <div
-      className={`lu-panel-slide shrink-0 transition-[width] duration-300 ease-out ${
+      className={`lu-panel-slide shrink-0 transition-[width] duration-300 ease-out md:sticky md:top-6 ${
         open ? "w-full md:w-60" : "w-full md:w-28"
       }`}
     >
       {open ? (
         <aside
           id="side-panel"
-          className="rounded-2xl border border-wine bg-wine p-4 text-cream md:sticky md:top-6"
+          className="rounded-2xl border border-wine bg-wine p-4 text-cream"
         >
           <div className="flex items-start justify-between gap-3">
             <div>

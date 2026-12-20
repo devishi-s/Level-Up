@@ -9,18 +9,7 @@ const STATE_LABEL: Record<SkillReadiness["state"], string> = {
   optional: "Optional",
 };
 
-export function SkillInspector({ skill }: { skill: SkillReadiness | null }) {
-  if (!skill) {
-    return (
-      <Card>
-        <h2 className="text-2xl font-bold">Pick a skill</h2>
-        <p className="mt-2 text-sm text-ink">
-          Select one to see what to learn first and why.
-        </p>
-      </Card>
-    );
-  }
-
+export function SkillInspector({ skill }: { skill: SkillReadiness }) {
   return (
     <Card>
       <h2 className="text-2xl font-bold">{skill.name}</h2>

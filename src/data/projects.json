@@ -1,83 +1,451 @@
 [
   {
-    "id": "ml-prediction-demo",
-    "roleId": "ai-ml-engineer",
-    "name": "Publish a small prediction model",
-    "description": "Train a simple model on a public dataset, check how well it works, and publish the notebook on GitHub.",
-    "effortHours": 8,
-    "minimumEffortHours": 4,
-    "usesSkillIds": ["pandas", "scikit-learn", "git-github"]
+    "id": "winter-learning-log",
+    "name": "Publish your winter learning log",
+    "area": "foundations",
+    "difficulty": 1,
+    "whatToBuild": "Write a short README that shows what you built and learned this break, with links to your work.",
+    "teachesSkillIds": [],
+    "completionCriteria": [
+      "Lists each thing you worked on this break",
+      "Links to at least one piece of your work",
+      "Is public, so anyone with the link can read it"
+    ],
+    "effortHours": 3,
+    "finaleForRoles": [
+      "ai-ml-engineer",
+      "frontend-developer",
+      "cloud-engineer"
+    ]
+  },
+  {
+    "id": "command-line-toolkit",
+    "name": "Build a command-line toolkit",
+    "area": "foundations",
+    "difficulty": 1,
+    "whatToBuild": "Write a small shell script that tidies a folder of files, plus a cheat sheet of the commands you used.",
+    "teachesSkillIds": [
+      "command-line"
+    ],
+    "completionCriteria": [
+      "The script runs from the terminal without errors",
+      "The cheat sheet explains at least ten commands in your own words"
+    ],
+    "effortHours": 3,
+    "finaleForRoles": []
+  },
+  {
+    "id": "first-github-repo",
+    "name": "Start your first GitHub repo",
+    "area": "foundations",
+    "difficulty": 1,
+    "whatToBuild": "Put a small piece of your own work on GitHub with a clear README and a few meaningful commits.",
+    "teachesSkillIds": [
+      "git-github"
+    ],
+    "completionCriteria": [
+      "The repo has a README that explains what it is",
+      "It has at least five commits with clear messages"
+    ],
+    "effortHours": 3,
+    "finaleForRoles": []
+  },
+  {
+    "id": "python-word-tool",
+    "name": "Write a Python word-count tool",
+    "area": "foundations",
+    "difficulty": 2,
+    "whatToBuild": "Write a Python script that reads a text file and prints the most common words.",
+    "teachesSkillIds": [
+      "python-basics"
+    ],
+    "completionCriteria": [
+      "Uses functions, loops and a dictionary",
+      "Handles a missing file with a friendly message"
+    ],
+    "effortHours": 6,
+    "finaleForRoles": []
+  },
+  {
+    "id": "numpy-stats-notebook",
+    "name": "Summarise a dataset with NumPy",
+    "area": "data",
+    "difficulty": 1,
+    "whatToBuild": "In a Jupyter notebook, use NumPy to find the average, middle value and spread of a small public dataset.",
+    "teachesSkillIds": [
+      "numpy",
+      "jupyter",
+      "statistics-basics"
+    ],
+    "completionCriteria": [
+      "Calculates mean, median and standard deviation",
+      "Explains each result in one plain sentence"
+    ],
+    "effortHours": 6,
+    "finaleForRoles": []
+  },
+  {
+    "id": "sql-ten-questions",
+    "name": "Answer ten questions with SQL",
+    "area": "data",
+    "difficulty": 2,
+    "whatToBuild": "Load a small public dataset into SQLite and answer ten questions about it with SQL queries.",
+    "teachesSkillIds": [
+      "sql-basics"
+    ],
+    "completionCriteria": [
+      "Uses filtering, sorting, grouping and at least one join",
+      "Each query has a one-line explanation"
+    ],
+    "effortHours": 5,
+    "finaleForRoles": []
+  },
+  {
+    "id": "pandas-cleaning",
+    "name": "Clean a messy dataset with Pandas",
+    "area": "data",
+    "difficulty": 2,
+    "whatToBuild": "Take a messy CSV, fix missing values and odd formats with Pandas, and save a clean version.",
+    "teachesSkillIds": [
+      "pandas"
+    ],
+    "completionCriteria": [
+      "Handles missing values and duplicate rows",
+      "Lists every cleaning step in the notebook"
+    ],
+    "effortHours": 5,
+    "finaleForRoles": []
   },
   {
     "id": "data-story-notebook",
-    "roleId": "ai-ml-engineer",
     "name": "Publish a data story notebook",
-    "description": "Clean a small dataset, chart three findings, and publish the notebook on GitHub.",
+    "area": "data",
+    "difficulty": 3,
+    "whatToBuild": "Clean a small dataset, chart three findings, and publish the notebook on GitHub.",
+    "teachesSkillIds": [
+      "pandas",
+      "data-visualization"
+    ],
+    "completionCriteria": [
+      "Has three labelled charts",
+      "Each chart has a one-sentence finding",
+      "Is published where others can read it"
+    ],
     "effortHours": 6,
-    "minimumEffortHours": 3,
-    "usesSkillIds": ["pandas", "data-visualization"]
+    "finaleForRoles": [
+      "ai-ml-engineer"
+    ]
   },
   {
-    "id": "ai-ml-learning-log",
-    "roleId": "ai-ml-engineer",
-    "name": "Publish your winter learning log",
-    "description": "Write a short README that shows what you built and learned this break, with links to your work.",
-    "effortHours": 3,
-    "minimumEffortHours": 1,
-    "usesSkillIds": []
-  },
-  {
-    "id": "accessible-react-app",
-    "roleId": "frontend-developer",
-    "name": "Publish an accessible React app",
-    "description": "Build a small React app that works with a keyboard and screen reader, and deploy it.",
+    "id": "analysis-report",
+    "name": "Write a short analysis report",
+    "area": "data",
+    "difficulty": 4,
+    "whatToBuild": "Ask one question about a public dataset and answer it with statistics, charts and a short written report.",
+    "teachesSkillIds": [
+      "data-analysis",
+      "data-visualization"
+    ],
+    "completionCriteria": [
+      "States the question and the answer clearly",
+      "Backs the answer with at least two charts",
+      "Mentions one limit of the data"
+    ],
     "effortHours": 8,
-    "minimumEffortHours": 4,
-    "usesSkillIds": ["react", "web-accessibility", "git-github"]
+    "finaleForRoles": []
+  },
+  {
+    "id": "first-model",
+    "name": "Explain your first model",
+    "area": "ml",
+    "difficulty": 2,
+    "whatToBuild": "Train a simple linear model on a small dataset and explain what it learned in plain words.",
+    "teachesSkillIds": [
+      "machine-learning-basics"
+    ],
+    "completionCriteria": [
+      "Splits the data into training and test parts",
+      "Explains what the model predicts and how well"
+    ],
+    "effortHours": 6,
+    "finaleForRoles": []
+  },
+  {
+    "id": "ml-prediction-demo",
+    "name": "Publish a small prediction model",
+    "area": "ml",
+    "difficulty": 3,
+    "whatToBuild": "Train a scikit-learn model on a public dataset, check how well it works, and publish the notebook on GitHub.",
+    "teachesSkillIds": [
+      "scikit-learn",
+      "model-evaluation"
+    ],
+    "completionCriteria": [
+      "Compares at least two models",
+      "Reports accuracy or error on test data",
+      "Is published where others can read it"
+    ],
+    "effortHours": 8,
+    "finaleForRoles": [
+      "ai-ml-engineer"
+    ]
+  },
+  {
+    "id": "feature-experiment",
+    "name": "Run a feature experiment",
+    "area": "ml",
+    "difficulty": 3,
+    "whatToBuild": "Add three new features to a model and measure which ones help.",
+    "teachesSkillIds": [
+      "feature-engineering"
+    ],
+    "completionCriteria": [
+      "Tests each new feature separately",
+      "Explains which feature helped most and why"
+    ],
+    "effortHours": 6,
+    "finaleForRoles": []
+  },
+  {
+    "id": "tiny-image-classifier",
+    "name": "Train a tiny image classifier",
+    "area": "ml",
+    "difficulty": 4,
+    "whatToBuild": "Use PyTorch to train a small neural network that sorts images into a few classes.",
+    "teachesSkillIds": [
+      "deep-learning",
+      "pytorch"
+    ],
+    "completionCriteria": [
+      "Trains for several rounds and shows the loss going down",
+      "Shows a few correct and incorrect predictions"
+    ],
+    "effortHours": 10,
+    "finaleForRoles": []
+  },
+  {
+    "id": "model-api",
+    "name": "Serve a model behind an API",
+    "area": "ml",
+    "difficulty": 4,
+    "whatToBuild": "Wrap a trained model in a small web API that returns a prediction for new input.",
+    "teachesSkillIds": [
+      "model-deployment"
+    ],
+    "completionCriteria": [
+      "Runs locally with one command",
+      "Returns a prediction for a sample request"
+    ],
+    "effortHours": 8,
+    "finaleForRoles": []
   },
   {
     "id": "personal-site",
-    "roleId": "frontend-developer",
     "name": "Publish a personal site",
-    "description": "Build a one-page site with HTML and CSS that introduces you and your projects.",
+    "area": "web",
+    "difficulty": 1,
+    "whatToBuild": "Build a one-page site with HTML and CSS that introduces you and your projects.",
+    "teachesSkillIds": [
+      "html",
+      "css"
+    ],
+    "completionCriteria": [
+      "Works on a phone and a laptop",
+      "Uses headings, links and a list of your projects",
+      "Is live where anyone can open it"
+    ],
     "effortHours": 6,
-    "minimumEffortHours": 3,
-    "usesSkillIds": ["html", "css"]
+    "finaleForRoles": [
+      "frontend-developer"
+    ]
   },
   {
-    "id": "frontend-learning-log",
-    "roleId": "frontend-developer",
-    "name": "Publish your winter learning log",
-    "description": "Write a short README that shows what you built and learned this break, with links to your work.",
-    "effortHours": 3,
-    "minimumEffortHours": 1,
-    "usesSkillIds": []
+    "id": "accessible-form",
+    "name": "Build an accessible sign-up form",
+    "area": "web",
+    "difficulty": 2,
+    "whatToBuild": "Build a sign-up form that works fully with a keyboard and a screen reader.",
+    "teachesSkillIds": [
+      "web-accessibility"
+    ],
+    "completionCriteria": [
+      "Every field has a visible label",
+      "Errors are announced and easy to fix"
+    ],
+    "effortHours": 4,
+    "finaleForRoles": []
   },
   {
-    "id": "serverless-api",
-    "roleId": "cloud-engineer",
-    "name": "Publish a small serverless API",
-    "description": "Ship one Lambda function behind API Gateway that reads and writes a DynamoDB table.",
+    "id": "js-habit-tracker",
+    "name": "Build a habit tracker in JavaScript",
+    "area": "web",
+    "difficulty": 2,
+    "whatToBuild": "Build a small page where you can add habits and tick them off, saved in the browser.",
+    "teachesSkillIds": [
+      "javascript"
+    ],
+    "completionCriteria": [
+      "Adds, ticks and removes habits",
+      "Keeps habits after a page refresh"
+    ],
+    "effortHours": 6,
+    "finaleForRoles": []
+  },
+  {
+    "id": "accessible-react-app",
+    "name": "Publish an accessible React app",
+    "area": "web",
+    "difficulty": 3,
+    "whatToBuild": "Build a small React app that works with a keyboard and screen reader, and deploy it.",
+    "teachesSkillIds": [
+      "react",
+      "web-accessibility"
+    ],
+    "completionCriteria": [
+      "Built from at least three components",
+      "Passes a keyboard-only walkthrough",
+      "Is live where anyone can open it"
+    ],
     "effortHours": 8,
-    "minimumEffortHours": 4,
-    "usesSkillIds": ["aws-lambda", "api-gateway", "amazon-dynamodb"]
+    "finaleForRoles": [
+      "frontend-developer"
+    ]
+  },
+  {
+    "id": "typed-weather-dashboard",
+    "name": "Build a typed weather dashboard",
+    "area": "web",
+    "difficulty": 4,
+    "whatToBuild": "Fetch weather data from a public API and show it on a page written in TypeScript.",
+    "teachesSkillIds": [
+      "typescript",
+      "rest-apis"
+    ],
+    "completionCriteria": [
+      "Has types for the API response",
+      "Shows a friendly message when the request fails"
+    ],
+    "effortHours": 8,
+    "finaleForRoles": []
+  },
+  {
+    "id": "tested-nextjs-blog",
+    "name": "Ship a tested Next.js blog",
+    "area": "web",
+    "difficulty": 4,
+    "whatToBuild": "Build a small blog with Next.js and write tests for its key pages.",
+    "teachesSkillIds": [
+      "nextjs",
+      "frontend-testing"
+    ],
+    "completionCriteria": [
+      "Has a list page and a post page",
+      "Has at least three passing tests"
+    ],
+    "effortHours": 10,
+    "finaleForRoles": []
+  },
+  {
+    "id": "linux-server-notes",
+    "name": "Set up a Linux practice box",
+    "area": "cloud",
+    "difficulty": 1,
+    "whatToBuild": "Set up a Linux environment, create users and files, and write notes on what each command did.",
+    "teachesSkillIds": [
+      "linux-basics"
+    ],
+    "completionCriteria": [
+      "Covers files, permissions and processes",
+      "Explains each step in your own words"
+    ],
+    "effortHours": 4,
+    "finaleForRoles": []
+  },
+  {
+    "id": "network-map",
+    "name": "Map your home network",
+    "area": "cloud",
+    "difficulty": 1,
+    "whatToBuild": "Draw how a web request travels from your laptop to a website, naming each step.",
+    "teachesSkillIds": [
+      "networking-basics"
+    ],
+    "completionCriteria": [
+      "Names DNS, IP addresses and ports",
+      "Explains the path in plain language"
+    ],
+    "effortHours": 3,
+    "finaleForRoles": []
+  },
+  {
+    "id": "cloud-concepts-diagram",
+    "name": "Draw a simple cloud architecture",
+    "area": "cloud",
+    "difficulty": 1,
+    "whatToBuild": "Draw a diagram of a small app on AWS and explain what each service does.",
+    "teachesSkillIds": [
+      "aws-cloud-concepts"
+    ],
+    "completionCriteria": [
+      "Shows regions, compute and storage",
+      "Explains the shared responsibility model in one paragraph"
+    ],
+    "effortHours": 3,
+    "finaleForRoles": []
   },
   {
     "id": "static-site-s3",
-    "roleId": "cloud-engineer",
     "name": "Host a static site on S3",
-    "description": "Host a simple page on S3 with safe, least-privilege access settings.",
+    "area": "cloud",
+    "difficulty": 2,
+    "whatToBuild": "Host a simple page on S3 with safe, least-privilege access settings.",
+    "teachesSkillIds": [
+      "amazon-s3",
+      "iam-basics"
+    ],
+    "completionCriteria": [
+      "The page loads from its S3 address",
+      "Access is limited to what the site needs"
+    ],
     "effortHours": 5,
-    "minimumEffortHours": 2,
-    "usesSkillIds": ["amazon-s3", "iam-basics"]
+    "finaleForRoles": [
+      "cloud-engineer"
+    ]
   },
   {
-    "id": "cloud-learning-log",
-    "roleId": "cloud-engineer",
-    "name": "Publish your winter learning log",
-    "description": "Write a short README that shows what you built and learned this break, with links to your work.",
-    "effortHours": 3,
-    "minimumEffortHours": 1,
-    "usesSkillIds": []
+    "id": "cloud-alarm",
+    "name": "Set up a cloud alarm",
+    "area": "cloud",
+    "difficulty": 3,
+    "whatToBuild": "Create a CloudWatch alarm that emails you when something in your account changes.",
+    "teachesSkillIds": [
+      "cloud-monitoring"
+    ],
+    "completionCriteria": [
+      "The alarm fires in a test",
+      "Explains what it watches and why"
+    ],
+    "effortHours": 4,
+    "finaleForRoles": []
+  },
+  {
+    "id": "serverless-api",
+    "name": "Publish a small serverless API",
+    "area": "cloud",
+    "difficulty": 4,
+    "whatToBuild": "Ship one Lambda function behind API Gateway that reads and writes a DynamoDB table.",
+    "teachesSkillIds": [
+      "aws-lambda",
+      "api-gateway",
+      "amazon-dynamodb"
+    ],
+    "completionCriteria": [
+      "Saves and reads back an item through the API",
+      "Uses least-privilege permissions"
+    ],
+    "effortHours": 8,
+    "finaleForRoles": [
+      "cloud-engineer"
+    ]
   }
 ]

@@ -14,23 +14,11 @@ export interface BreakPlanInput {
   endDate?: string;
   numberOfWeeks?: number;
   hoursPerWeek: number;
-  hoursByWeek?: (number | null)[];
-}
-
-export interface ValidBreakPlan extends BreakPlan {
-  hoursByWeek: number[];
 }
 
 export type BreakPlanResult =
-  | { ok: true; plan: ValidBreakPlan }
+  | { ok: true; plan: BreakPlan }
   | { ok: false; errors: string[] };
-
-export interface WeekSlot {
-  levelNumber: number;
-  weekStart: string;
-  weekEnd: string;
-  hoursCapacity: number;
-}
 
 export function parseIsoDate(value: string | undefined): Date | null {
   if (!value || !ISO_DATE.test(value)) return null;
@@ -82,7 +70,6 @@ export function validateBreakPlan(input: BreakPlanInput): BreakPlanResult {
 
   let numberOfWeeks = 0;
   let endDate = "";
-  let lastWeekDays = 7;
 
   if (input.endDate) {
     if (!parseIsoDate(input.endDate)) {
@@ -93,7 +80,6 @@ export function validateBreakPlan(input: BreakPlanInput): BreakPlanResult {
         errors.push("The end date needs to be on or after the start date.");
       } else {
         numberOfWeeks = Math.ceil(span / 7);
-        lastWeekDays = span - (numberOfWeeks - 1) * 7;
         endDate = input.endDate;
         if (numberOfWeeks > MAX_WEEKS) {
           errors.push(`A break can be up to ${MAX_WEEKS} weeks long.`);
@@ -117,65 +103,13 @@ export function validateBreakPlan(input: BreakPlanInput): BreakPlanResult {
     return { ok: false, errors };
   }
 
-  const overrides = input.hoursByWeek ?? [];
-  if (overrides.length > numberOfWeeks) {
-    errors.push("There are more week overrides than weeks in your break.");
-  }
-
-  const hoursByWeek: number[] = [];
-  for (let index = 0; index < numberOfWeeks; index += 1) {
-    const isLast = index === numberOfWeeks - 1;
-    const usual = isLast && lastWeekDays < 7
-      ? Math.max(1, Math.round((hours * lastWeekDays) / 7))
-      : hours;
-    const override = overrides[index];
-    if (override === null || override === undefined) {
-      hoursByWeek.push(usual);
-      continue;
-    }
-    if (!Number.isFinite(override) || override < 0 || override > hours) {
-      errors.push(
-        `Week ${index + 1} can be lighter than your usual ${hours} hours, between 0 and ${hours}.`,
-      );
-      continue;
-    }
-    hoursByWeek.push(Math.min(override, usual));
-  }
-
-  if (errors.length === 0 && hoursByWeek[numberOfWeeks - 1] < 1) {
-    errors.push("Keep at least 1 hour in your last week for your finale project.");
-  }
-
-  if (errors.length > 0) {
-    return { ok: false, errors };
-  }
-
   return {
     ok: true,
-    plan: {
-      startDate: input.startDate,
-      endDate,
-      numberOfWeeks,
-      hoursPerWeek: hours,
-      hoursByWeek,
-    },
+    plan: { startDate: input.startDate, endDate, numberOfWeeks, hoursPerWeek: hours },
   };
 }
 
-export function weekSlots(plan: ValidBreakPlan): WeekSlot[] {
-  return plan.hoursByWeek.map((hoursCapacity, index) => {
-    const weekStart = addDays(plan.startDate, index * 7);
-    const naturalEnd = addDays(plan.startDate, index * 7 + 6);
-    const weekEnd = naturalEnd > plan.endDate ? plan.endDate : naturalEnd;
-    return { levelNumber: index + 1, weekStart, weekEnd, hoursCapacity };
-  });
-}
-
-export function totalCapacity(plan: ValidBreakPlan): number {
-  return plan.hoursByWeek.reduce((sum, hours) => sum + hours, 0);
-}
-
-export function daysLeft(plan: ValidBreakPlan, today: string): number {
+export function daysLeft(plan: BreakPlan, today: string): number {
   if (today < plan.startDate) {
     return daysBetween(plan.startDate, plan.endDate) + 1;
   }
@@ -183,13 +117,4 @@ export function daysLeft(plan: ValidBreakPlan, today: string): number {
     return 0;
   }
   return daysBetween(today, plan.endDate) + 1;
-}
-
-export function currentWeekIndex(plan: ValidBreakPlan, today: string): number | null {
-  if (today > plan.endDate) return null;
-  if (today < plan.startDate) return 0;
-  return Math.min(
-    plan.numberOfWeeks - 1,
-    Math.floor(daysBetween(plan.startDate, today) / 7),
-  );
 }

@@ -247,13 +247,12 @@ describe("corrections", () => {
     expect(python?.explanation.toLowerCase()).not.toMatch(/you don't know/);
   });
 
-  it("requires evidence or a note before confirming a skill", () => {
-    expect(() =>
-      addCorrection(sampleStudentProfile(), {
-        skillId: "numpy",
-        kind: "confirm_known",
-        note: "   ",
-      }),
-    ).toThrow(/evidence or a note/);
+  it("does not require evidence or a note to confirm a skill", () => {
+    const updated = addCorrection(sampleStudentProfile(), {
+      skillId: "numpy",
+      kind: "confirm_known",
+      note: "   ",
+    });
+    expect(updated.corrections.at(-1)?.kind).toBe("confirm_known");
   });
 });

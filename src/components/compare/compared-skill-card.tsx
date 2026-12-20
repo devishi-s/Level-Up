@@ -1,15 +1,14 @@
 import { Badge, Card } from "@/components/ui";
-import { CorrectionControls } from "@/components/compare/correction-controls";
 import type { ComparedSkill } from "@/lib/compare/compareProfiles";
-import type { CorrectionKind } from "@/types/models";
 
-export function ComparedSkillCard({
-  skill,
-  onCorrect,
-}: {
-  skill: ComparedSkill;
-  onCorrect: (skillId: string, kind: CorrectionKind, note: string) => void;
-}) {
+export function ComparedSkillCard({ skill }: { skill: ComparedSkill }) {
+  const emptyEvidence =
+    skill.status === "demonstrated"
+      ? "Marked done in your plan."
+      : skill.status === "in_progress"
+        ? "In progress in your plan."
+        : "No evidence in the supplied information.";
+
   return (
     <Card className="h-full">
       <div className="flex flex-wrap items-center gap-2">
@@ -21,19 +20,12 @@ export function ComparedSkillCard({
       <ProvenanceBlock
         title="Your evidence"
         provenance={skill.studentProvenance}
-        empty="No evidence in the supplied information."
+        empty={emptyEvidence}
       />
       <ProvenanceBlock
         title="Target evidence"
         provenance={skill.targetProvenance}
         empty="No target excerpt was extracted for this skill."
-      />
-
-      <CorrectionControls
-        skillId={skill.skillId}
-        skillName={skill.name}
-        canRemove={skill.studentProvenance !== null}
-        onCorrect={(kind, note) => onCorrect(skill.skillId, kind, note)}
       />
     </Card>
   );

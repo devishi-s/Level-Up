@@ -48,7 +48,7 @@ export function computeSkillReadiness(input: {
   );
 
   return [...visible]
-    .map((skillId) => {
+    .map((skillId): SkillReadiness => {
       const status = input.statuses.get(skillId) ?? "not_found";
       const prerequisites = input.dependencies
         .filter(
@@ -123,42 +123,47 @@ function stateFor(input: {
   return "ready";
 }
 
+/**
+ * Required prerequisites of a skill that are not met yet. Each entry is a list of
+ * skill ids where any one would do (a single prerequisite or an alternative group).
+ */
+export function unmetRequiredPrerequisites(
+  skillId: string,
+  dependencies: Dependency[],
+  isMet: (skillId: string) => boolean,
+): string[][] {
+  const incoming = dependencies.filter(
+    (edge) => edge.dependentSkillId === skillId && !edge.optional,
+  );
+  const groups = new Map<string, string[]>();
+  const unmet: string[][] = [];
+
+  for (const edge of incoming) {
+    if (edge.alternativeGroup) {
+      const list = groups.get(edge.alternativeGroup) ?? [];
+      list.push(edge.prerequisiteSkillId);
+      groups.set(edge.alternativeGroup, list);
+    } else if (!isMet(edge.prerequisiteSkillId)) {
+      unmet.push([edge.prerequisiteSkillId]);
+    }
+  }
+
+  for (const members of groups.values()) {
+    if (!members.some(isMet)) {
+      unmet.push(members);
+    }
+  }
+
+  return unmet;
+}
+
 function missingRequiredPrerequisites(
   skillId: string,
   dependencies: Dependency[],
   acquired: Set<string>,
   names: Map<string, string>,
 ): string[] {
-  const incoming = dependencies.filter(
-    (edge) => edge.dependentSkillId === skillId && !edge.optional,
+  return unmetRequiredPrerequisites(skillId, dependencies, (id) => acquired.has(id)).map(
+    (members) => members.map((id) => names.get(id) ?? id).join(" or "),
   );
-  const groups = new Map<string, Dependency[]>();
-  const singles: Dependency[] = [];
-
-  for (const edge of incoming) {
-    if (edge.alternativeGroup) {
-      const list = groups.get(edge.alternativeGroup) ?? [];
-      list.push(edge);
-      groups.set(edge.alternativeGroup, list);
-    } else {
-      singles.push(edge);
-    }
-  }
-
-  const missing = singles
-    .filter((edge) => !acquired.has(edge.prerequisiteSkillId))
-    .map((edge) => names.get(edge.prerequisiteSkillId) ?? edge.prerequisiteSkillId);
-
-  for (const group of groups.values()) {
-    const met = group.some((edge) => acquired.has(edge.prerequisiteSkillId));
-    if (!met) {
-      missing.push(
-        group
-          .map((edge) => names.get(edge.prerequisiteSkillId) ?? edge.prerequisiteSkillId)
-          .join(" or "),
-      );
-    }
-  }
-
-  return missing;
 }

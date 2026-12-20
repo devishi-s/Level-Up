@@ -55,14 +55,20 @@ export interface Skill {
   aliases: string[];
 }
 
-export interface FinaleProject {
+export type ProjectArea = "foundations" | "data" | "ml" | "web" | "cloud";
+
+export type ProjectDifficulty = 1 | 2 | 3 | 4;
+
+export interface Project {
   id: string;
-  roleId: string;
   name: string;
-  description: string;
+  area: ProjectArea;
+  difficulty: ProjectDifficulty;
+  whatToBuild: string;
+  teachesSkillIds: string[];
+  completionCriteria: string[];
   effortHours: number;
-  minimumEffortHours: number;
-  usesSkillIds: string[];
+  finaleForRoles: string[];
 }
 
 export interface Dependency {
@@ -147,43 +153,18 @@ export interface BreakPlan {
   endDate: string;
   numberOfWeeks: number;
   hoursPerWeek: number;
-  hoursByWeek?: number[];
-  finaleProjectChoice?: string;
-}
-
-export interface RoadmapMilestone {
-  id: string;
-  skillId?: string;
-  projectId?: string;
-  prerequisites: string[];
-  priorityScore: number;
-  scoreFactors: {
-    relevance: number;
-    readiness: number;
-    gap: number;
-    leverage: number;
-    feasibility: number;
-    evidenceValue: number;
-  };
-  estimatedEffortHours: number;
-  status: MilestoneStatus;
-  completionCriteria: string;
-}
-
-export interface WeeklyLevel {
-  levelNumber: number;
-  weekStart: string;
-  weekEnd: string;
-  hoursCapacity: number;
-  scheduledMilestoneIds: string[];
-  hoursUsed: number;
 }
 
 export interface ProgressEvent {
   milestoneId: string;
   status: MilestoneStatus;
-  evidenceLink?: string;
+  viaProjectId?: string;
   timestamp: string;
+}
+
+export interface SkillSwap {
+  skillId: string;
+  replacementId?: string;
 }
 
 export interface SkillGraph {
